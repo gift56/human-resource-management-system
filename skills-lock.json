@@ -8,6 +8,13 @@
       "skillPath": "skills/architect/SKILL.md",
       "computedHash": "04d4d783317bb38bee1ce893c105f8d738f0fbd1118ab86cdc5a691c69e14857"
     },
+    "bootstrap-component": {
+      "source": "twbs/bootstrap",
+      "commit": "ace67b724759f376250f6ac0a64c7b386a27f86f",
+      "sourceType": "github",
+      "skillPath": "skills/bootstrap-component/SKILL.md",
+      "computedHash": "032082fb9cdad967d7d0dae7d3c17ce1e8005ac0bc83dbfe7b5e9b9aeefeaf42"
+    },
     "imprint": {
       "source": "officialgiftdev/giftdev-agent-skill",
       "commit": "db21e84c8cb94cc3580825a593230c6d1bbb97dd",
