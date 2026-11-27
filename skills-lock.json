@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "skills": {
+    "architect": {
+      "source": "officialgiftdev/giftdev-agent-skill",
+      "commit": "db21e84c8cb94cc3580825a593230c6d1bbb97dd",
+      "sourceType": "github",
+      "skillPath": "skills/architect/SKILL.md",
+      "computedHash": "04d4d783317bb38bee1ce893c105f8d738f0fbd1118ab86cdc5a691c69e14857"
+    },
+    "imprint": {
+      "source": "officialgiftdev/giftdev-agent-skill",
+      "commit": "db21e84c8cb94cc3580825a593230c6d1bbb97dd",
+      "sourceType": "github",
+      "skillPath": "skills/imprint/SKILL.md",
+      "computedHash": "e90277592b84e44ad13ae9351b36f3535f1a4f675f585d6d8a886dac87a45dae"
+    },
+    "mysql-schema": {
+      "source": "AllenMuu/mysql-cli",
+      "commit": "026589dd5841439e5c8220569da8a31300b5aa92",
+      "sourceType": "github",
+      "skillPath": "skills/mysql-schema/SKILL.md",
+      "computedHash": "65bc38c162105ffbcaeebcb43f5424e9879770a4aedb157c698baf0a088718d5"
+    },
+    "php-pro": {
+      "source": "Jeffallan/claude-skills",
+      "commit": "bdbd3bb9179a3512b92d2b0ce593b42e4b8fd819",
+      "sourceType": "github",
+      "skillPath": "plugin/skills/php-pro/SKILL.md",
+      "computedHash": "06ef492ddeac207fb6ce54f0d13d17a251a0c2dcc4ec9a846e166a93926b4d1f"
+    },
+    "recover": {
+      "source": "officialgiftdev/giftdev-agent-skill",
+      "commit": "db21e84c8cb94cc3580825a593230c6d1bbb97dd",
+      "sourceType": "github",
+      "skillPath": "skills/recover/SKILL.md",
+      "computedHash": "30f7ab599f4fdf9efad1a8f902615a36cf9891d1eb840fc2a713f4dd275f5c65"
+    },
+    "remember": {
+      "source": "officialgiftdev/giftdev-agent-skill",
+      "commit": "db21e84c8cb94cc3580825a593230c6d1bbb97dd",
+      "sourceType": "github",
+      "skillPath": "skills/remember/SKILL.md",
+      "computedHash": "f595be0289aab65683269da09c8a2b4fe1ecdb324e36d604c005c7e7ac1e0ae9"
+    },
+    "review": {
+      "source": "officialgiftdev/giftdev-agent-skill",
+      "commit": "db21e84c8cb94cc3580825a593230c6d1bbb97dd",
+      "sourceType": "github",
+      "skillPath": "skills/review/SKILL.md",
+      "computedHash": "aaa9cc32e58fcb00216f7b6033055abf788083b7c277cb33bdad07b43b9a13fc"
+    }
+  }
+}
