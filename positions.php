@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/auth_check.php';
+require_once __DIR__ . '/includes/list_helpers.php';
 
 $currentAdmin = app_current_user();
 $flash = app_take_flash();
@@ -442,7 +443,7 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>HRMS | Positions</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="assets/css/style.css?v=6" rel="stylesheet">
+    <link href="assets/css/style.css?v=9" rel="stylesheet">
     <link
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         rel="stylesheet">
@@ -508,7 +509,22 @@ try {
                         <span><?= app_escape($pageError) ?></span>
                     </div>
                 <?php else: ?>
-                    <?php $hasActiveFilters = $searchQuery !== '' || $filterDepartmentId !== null; ?>
+                    <?php
+                    $hasActiveFilters = $searchQuery !== '' || $filterDepartmentId !== null;
+                    $positionChips = [];
+                    if ($searchQuery !== '') {
+                        $positionChips[] = ['label' => 'Search: "' . $searchQuery . '"', 'remove' => ['q']];
+                    }
+                    if ($filterDepartmentId !== null) {
+                        $chipDepartment = '#' . $filterDepartmentId;
+                        foreach ($departments as $dept) {
+                            if ((int) ($dept['id'] ?? 0) === $filterDepartmentId) {
+                                $chipDepartment = (string) $dept['name'];
+                            }
+                        }
+                        $positionChips[] = ['label' => 'Department: ' . $chipDepartment, 'remove' => ['department_id']];
+                    }
+                    ?>
                     <section class="dashboard-activity card shadow-sm" aria-labelledby="positions-list-title">
                         <div class="dashboard-activity-header">
                             <div class="dashboard-activity-heading">
@@ -519,18 +535,19 @@ try {
                                     <h2 class="dashboard-activity-title" id="positions-list-title">All positions</h2>
                                     <p class="dashboard-activity-subtitle tabular-num">
                                         <?= number_format($totalRows) ?> <?= $totalRows === 1 ? 'position' : 'positions' ?>
-                                        <?= $hasActiveFilters ? 'matching filters' : 'defined' ?>
+                                        <?= $hasActiveFilters ? 'found' : 'defined' ?>
+                                        <?php list_render_filter_count(count($positionChips)); ?>
                                     </p>
                                 </div>
                             </div>
                         </div>
 
-                        <form method="get" action="positions.php" class="p-3 border-bottom bg-light-subtle">
+                        <form method="get" action="positions.php" class="filter-bar p-3 border-bottom bg-light-subtle" role="search" aria-label="Filter positions">
                             <input type="hidden" name="per_page" value="<?= $perPage ?>">
                             <div class="row g-2 align-items-end">
                                 <div class="col-12 col-sm-6 col-md-5 col-lg-4">
                                     <label for="positions-search" class="form-label small fw-semibold text-secondary mb-1">
-                                        Search title or department
+                                        Search
                                     </label>
                                     <div class="input-group input-group-sm">
                                         <span class="input-group-text bg-white">
@@ -541,7 +558,7 @@ try {
                                             id="positions-search"
                                             name="q"
                                             class="form-control"
-                                            placeholder="e.g., HR Officer"
+                                            placeholder="Search by title or department"
                                             value="<?= app_escape($searchQuery) ?>"
                                         >
                                     </div>
@@ -567,21 +584,12 @@ try {
                                         <?php endforeach; ?>
                                     </select>
                                 </div>
-                                <div class="col-12 col-md-3 col-lg-3 d-flex gap-2">
-                                    <button type="submit" class="btn btn-sm btn-primary">
-                                        Filter
-                                    </button>
-                                    <?php if ($hasActiveFilters): ?>
-                                        <a
-                                            href="<?= app_escape(build_positions_url(['per_page' => $perPage], 1)) ?>"
-                                            class="btn btn-sm btn-outline-secondary"
-                                        >
-                                            Reset
-                                        </a>
-                                    <?php endif; ?>
+                                <div class="col-12 col-md-auto d-flex flex-wrap gap-2">
+                                    <?php list_render_filter_actions($hasActiveFilters, list_url('positions.php', ['per_page' => $perPage])); ?>
                                 </div>
                             </div>
                         </form>
+                        <?php list_render_filter_chips('positions.php', $currentFilterParams, $positionChips); ?>
 
                         <?php if ($positions === []): ?>
                             <div class="dashboard-empty-state">
@@ -657,7 +665,7 @@ try {
                                                     <div class="d-inline-flex gap-1">
                                                         <button
                                                             type="button"
-                                                            class="btn btn-sm btn-outline-primary"
+                                                            class="btn btn-sm btn-icon btn-outline-primary"
                                                             data-bs-toggle="modal"
                                                             data-bs-target="#editPositionModal"
                                                             aria-label="Edit <?= app_escape($posTitle) ?>"
@@ -674,7 +682,7 @@ try {
                                                         </button>
                                                         <button
                                                             type="button"
-                                                            class="btn btn-sm btn-outline-danger"
+                                                            class="btn btn-sm btn-icon btn-outline-danger"
                                                             data-bs-toggle="modal"
                                                             data-bs-target="#deletePositionModal"
                                                             aria-label="Delete <?= app_escape($posTitle) ?>"
@@ -952,6 +960,7 @@ try {
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <?php list_render_filter_script(); ?>
     <script>
         (function () {
             function hideError(id) {

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/includes/auth_check.php';
+require_once __DIR__ . '/includes/list_helpers.php';
 
 $currentAdmin = app_current_user();
 $flash = app_take_flash();
@@ -431,7 +432,7 @@ if ($employeesJson === false) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>HRMS | Departments</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="assets/css/style.css?v=6" rel="stylesheet">
+    <link href="assets/css/style.css?v=9" rel="stylesheet">
     <link
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         rel="stylesheet">
@@ -499,18 +500,19 @@ if ($employeesJson === false) {
                                     <h2 class="dashboard-activity-title" id="departments-list-title">All departments</h2>
                                     <p class="dashboard-activity-subtitle tabular-num">
                                         <?= number_format($totalRows) ?> <?= $totalRows === 1 ? 'department' : 'departments' ?>
-                                        <?= $searchQuery !== '' ? 'matching filter' : 'registered' ?>
+                                        <?= $searchQuery !== '' ? 'found' : 'registered' ?>
+                                        <?php list_render_filter_count($searchQuery !== '' ? 1 : 0); ?>
                                     </p>
                                 </div>
                             </div>
                         </div>
 
-                        <form method="get" action="departments.php" class="p-3 border-bottom bg-light-subtle">
+                        <form method="get" action="departments.php" class="filter-bar p-3 border-bottom bg-light-subtle" role="search" aria-label="Filter departments">
                             <input type="hidden" name="per_page" value="<?= $perPage ?>">
                             <div class="row g-2 align-items-end">
                                 <div class="col-12 col-sm-7 col-md-5 col-lg-4">
                                     <label for="departments-search" class="form-label small fw-semibold text-secondary mb-1">
-                                        Search by department name
+                                        Search
                                     </label>
                                     <div class="input-group input-group-sm">
                                         <span class="input-group-text bg-white">
@@ -521,24 +523,20 @@ if ($employeesJson === false) {
                                             id="departments-search"
                                             name="q"
                                             class="form-control"
-                                            placeholder="e.g., Human Resources"
+                                            placeholder="Search by department name"
                                             value="<?= app_escape($searchQuery) ?>">
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-5 col-md-4 d-flex gap-2">
-                                    <button type="submit" class="btn btn-sm btn-primary">
-                                        Filter
-                                    </button>
-                                    <?php if ($searchQuery !== ''): ?>
-                                        <a
-                                            href="<?= app_escape(build_departments_url(['per_page' => $perPage], 1)) ?>"
-                                            class="btn btn-sm btn-outline-secondary">
-                                            Reset
-                                        </a>
-                                    <?php endif; ?>
+                                    <?php list_render_filter_actions($searchQuery !== '', list_url('departments.php', ['per_page' => $perPage])); ?>
                                 </div>
                             </div>
                         </form>
+                        <?php list_render_filter_chips(
+                            'departments.php',
+                            $currentFilterParams,
+                            $searchQuery !== '' ? [['label' => 'Search: "' . $searchQuery . '"', 'remove' => ['q']]] : []
+                        ); ?>
 
                         <?php if ($departments === []): ?>
                             <div class="dashboard-empty-state">
@@ -599,7 +597,7 @@ if ($employeesJson === false) {
                                                     <div class="d-inline-flex align-items-center gap-1">
                                                         <button
                                                             type="button"
-                                                            class="btn btn-sm btn-outline-secondary"
+                                                            class="btn btn-sm btn-icon btn-outline-secondary"
                                                             title="View details and staff"
                                                             aria-label="View details and staff for <?= app_escape($deptName) ?>"
                                                             data-bs-toggle="modal"
@@ -613,7 +611,7 @@ if ($employeesJson === false) {
                                                         </button>
                                                         <button
                                                             type="button"
-                                                            class="btn btn-sm btn-outline-primary"
+                                                            class="btn btn-sm btn-icon btn-outline-primary"
                                                             title="Edit department"
                                                             aria-label="Edit <?= app_escape($deptName) ?>"
                                                             data-bs-toggle="modal"
@@ -625,7 +623,7 @@ if ($employeesJson === false) {
                                                         </button>
                                                         <button
                                                             type="button"
-                                                            class="btn btn-sm btn-outline-danger"
+                                                            class="btn btn-sm btn-icon btn-outline-danger"
                                                             title="Delete department"
                                                             aria-label="Delete <?= app_escape($deptName) ?>"
                                                             data-bs-toggle="modal"
@@ -944,6 +942,7 @@ if ($employeesJson === false) {
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <?php list_render_filter_script(); ?>
     <script>
         (function() {
             const employeesByDepartment = <?= $employeesJson ?>;

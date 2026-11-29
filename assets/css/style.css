@@ -959,3 +959,379 @@ input:focus-visible {
         transform: none;
     }
 }
+
+/* ---- Employees: detail modal ---- */
+.employee-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: #E0E7FF;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.employee-detail-list dt {
+    color: var(--color-text-light);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.employee-detail-list dd {
+    color: var(--color-text);
+    font-size: 0.92rem;
+    word-break: break-word;
+}
+
+/* ---- Summary strip (attendance + payroll) ---- */
+.summary-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .summary-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.summary-tile {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-border);
+    border-left-width: 4px;
+    border-radius: var(--radius-md);
+    background: var(--color-card);
+}
+
+.summary-tile-label {
+    margin: 0;
+    color: var(--color-text-light);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.summary-tile-value {
+    margin: 0.2rem 0 0;
+    color: var(--color-text);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.summary-tile--green { border-left-color: #16A34A; }
+.summary-tile--amber { border-left-color: #D97706; }
+.summary-tile--rose { border-left-color: #E11D48; }
+.summary-tile--slate { border-left-color: #94A3B8; }
+.summary-tile--indigo { border-left-color: var(--color-primary); }
+.summary-tile--teal { border-left-color: var(--color-secondary); }
+
+/* ---- Attendance sheet ---- */
+.attendance-sheet .form-control {
+    min-width: 110px;
+}
+
+.attendance-sheet .attendance-notes {
+    min-width: 180px;
+}
+
+.attendance-row-invalid > td {
+    background: #FFF1F2;
+}
+
+.attendance-notes-cell {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---- Payroll ---- */
+.status-pill--paid {
+    background: #CCFBF1;
+    color: #115E59;
+}
+
+.status-pill--pending {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.net-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #C7D2FE;
+    border-radius: var(--radius-md);
+    background: #EEF2FF;
+}
+
+.net-preview-label {
+    margin: 0;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.net-preview-hint {
+    margin: 0.15rem 0 0;
+    color: var(--color-text-light);
+    font-size: 0.78rem;
+}
+
+.net-preview-value {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.net-preview--negative {
+    border-color: #FECDD3;
+    background: #FFF1F2;
+}
+
+.net-preview--negative .net-preview-label,
+.net-preview--negative .net-preview-value {
+    color: #9F1239;
+}
+
+/* ---- Control sizing (app-wide) ---- */
+.btn {
+    --bs-btn-padding-y: 0.5rem;
+    --bs-btn-padding-x: 1rem;
+}
+
+.btn-sm {
+    --bs-btn-padding-y: 0.45rem;
+    --bs-btn-padding-x: 0.9rem;
+    --bs-btn-font-size: 0.875rem;
+    min-height: 38px;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+}
+
+.list-footer .form-select-sm {
+    min-height: 38px;
+    font-size: 0.875rem;
+}
+
+.list-footer .page-link {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+/* ---- Filter bar ---- */
+.filter-bar .form-control-sm,
+.filter-bar .form-select-sm,
+.filter-bar .input-group-sm > .form-control,
+.filter-bar .input-group-sm > .input-group-text {
+    min-height: 42px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.filter-bar .form-label {
+    font-size: 0.8rem;
+}
+
+.filter-bar .btn {
+    min-height: 42px;
+    white-space: nowrap;
+}
+
+.filter-count {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.5rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: #EEF2FF;
+    color: var(--color-primary);
+    font-size: 0.74rem;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--color-card);
+}
+
+.filter-chips-label {
+    color: var(--color-text-light);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    max-width: 100%;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid #C7D2FE;
+    border-radius: 999px;
+    background: #EEF2FF;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-chip span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.filter-chip i {
+    font-size: 0.75rem;
+    opacity: 0.75;
+}
+
+.filter-chip:hover {
+    border-color: var(--color-primary);
+    background: #E0E7FF;
+    color: var(--color-primary);
+}
+
+.filter-chip:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filter-chip {
+        transition: none;
+    }
+}
+
+/* ---- Employees: auto code ---- */
+.employee-code-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: #EEF2FF;
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.auto-code-note {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px dashed #C7D2FE;
+    border-radius: var(--radius-md);
+    background: #F8FAFF;
+    color: var(--color-text-light);
+    font-size: 0.86rem;
+}
+
+.auto-code-note i {
+    color: var(--color-primary);
+}
+
+.auto-code-note strong {
+    color: var(--color-text);
+}
+
+/* ---- Sticky app shell ---- */
+html {
+    scroll-padding-top: 64px;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030; /* above content; below offcanvas (1045) and modals (1055) */
+    box-shadow: 0 1px 0 var(--color-border);
+}
+
+@media (min-width: 768px) {
+    .app-sidebar {
+        position: sticky;
+        top: 64px;
+        align-self: flex-start;
+        height: calc(100vh - 64px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+    }
+
+    .app-sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .app-sidebar::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.35);
+    }
+}
+
+/* ---- Payroll payslip modal ---- */
+.payslip-table {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.payslip-table th,
+.payslip-table td {
+    padding: 0.75rem 1rem;
+    border-color: var(--color-border);
+    font-size: 0.92rem;
+}
+
+.payslip-table th {
+    color: var(--color-text-light);
+    font-weight: 600;
+}
+
+.payslip-sign {
+    display: inline-block;
+    width: 1rem;
+    color: var(--color-text-light);
+    font-weight: 700;
+}
+
+.payslip-net th,
+.payslip-net td {
+    border-bottom: 0;
+    background: #EEF2FF;
+    color: var(--color-primary);
+    font-size: 1.05rem;
+    font-weight: 700;
+}

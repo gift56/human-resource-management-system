@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS `positions` (
 -- --------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `employees` (
   `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `employee_code` varchar(20) NOT NULL,
   `first_name` varchar(50) NOT NULL,
   `last_name` varchar(50) NOT NULL,
   `email` varchar(100) NOT NULL,
@@ -63,6 +64,7 @@ CREATE TABLE IF NOT EXISTS `employees` (
   `status` enum('active','inactive') DEFAULT 'active',
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_employee_code` (`employee_code`),
   UNIQUE KEY `email` (`email`),
   KEY `department_id` (`department_id`),
   KEY `position_id` (`position_id`),
@@ -105,6 +107,7 @@ CREATE TABLE IF NOT EXISTS `payroll` (
   `status` enum('pending','paid') DEFAULT 'pending',
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_payroll_employee_period` (`employee_id`,`pay_period_start`),
   KEY `employee_id` (`employee_id`),
   CONSTRAINT `payroll_ibfk_1` FOREIGN KEY (`employee_id`) REFERENCES `employees` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
