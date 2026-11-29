@@ -10,7 +10,7 @@ The database schema lays the groundwork for the HRMS modules, but not every modu
 | --- | --- |
 | Administrator login, logout, session protection, CSRF protection | Implemented |
 | Shared header, sidebar, footer, and responsive styling | Implemented |
-| Dashboard | Protected dashboard with live employee, department, and today's attendance summary cards |
+| Dashboard | Protected dashboard with live employee, department, today's attendance summary cards, and recent attendance activity table |
 | Employees, departments, positions, attendance, payroll | Database tables exist; management pages are planned |
 
 The dashboard summaries are live database counts, but the employee and organizational tables do not yet have management pages. Do not treat database tables as completed CRUD functionality.
@@ -40,7 +40,7 @@ hrms/
 ├── prompts/                   # Feature implementation prompts
 ├── .env.example               # Safe list of required environment keys
 ├── index.php                  # Administrator login
-├── dashboard.php              # Protected dashboard placeholder
+├── dashboard.php              # Protected dashboard with live summaries & recent attendance
 ├── logout.php                 # CSRF-protected POST logout
 └── setup_admin.php            # CLI-only first-admin setup helper
 ```

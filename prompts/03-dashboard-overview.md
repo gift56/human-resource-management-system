@@ -1,101 +1,94 @@
-# Prompt: Dashboard UI Refresh and Live Summary Cards
+# Prompt: HR Dashboard Overview (Complete Summary Cards & Recent Attendance Activity)
 
 ## Goal
-Refresh the authenticated HRMS dashboard to feel modern and premium on desktop and mobile. Add Font Awesome icons, clear live summary cards using existing HRMS data, improve the shared sidebar/navigation and compact mobile header, and make the sidebar's visible X button reliably close its off-canvas drawer.
+Finalize `dashboard.php` by preserving the existing authenticated layout, Font Awesome icons, and 5 live summary metric cards (`Total employees`, `Departments`, `Present today`, `Late today`, `Absent today`), and adding the missing **Recent Attendance Activity** table section using the shared design system in `ui-registry.md` and `assets/css/style.css`.
 
 ## Skills Read
-- `.agents/skills/bootstrap-component` -- Use existing Bootstrap 5 markup and responsive utilities.
-- `.agents/skills/imprint` -- Match the saved HRMS visual patterns and update `ui-registry.md` after the UI changes.
-- `.agents/skills/php-pro` -- Use PDO safely for dashboard metrics and preserve strict PHP behavior.
-- `.agents/skills/review` -- Review responsive behavior, accessibility, and layout against the approved scope.
+- `.agents/skills/architect` -- Keep dashboard responsibilities cleanly separated and aligned with `AGENTS.md`.
+- `.agents/skills/php-pro` -- Use strict PHP (`declare(strict_types=1)`), PDO queries, and safe null/empty-state handling.
+- `.agents/skills/bootstrap-component` -- Use responsive Bootstrap 5 table and card utilities without breaking existing layout.
+- `.agents/skills/imprint` -- Match existing `ui-registry.md` patterns and record the new table/status-pill patterns after implementation.
+- `.agents/skills/remember` -- Preserve existing session flash messages (`app_take_flash()`) and auth state.
+- `.agents/skills/review` -- Verify security, accessibility, responsiveness, and alignment with `AGENTS.md` before moving to the next feature.
 
 ## Existing Code / DB Inspected
-- `AGENTS.md` -- HRMS product requirements, stack, security standards, and prompt-before-implementation workflow.
-- `ui-registry.md` -- Existing HRMS light canvas, white cards, indigo/teal accents, and dark sidebar patterns.
-- `dashboard.php` -- Protected dashboard currently shows a welcome message and a generic placeholder card only.
-- `includes/header.php` -- Shared header with the mobile menu toggle, admin greeting, and POST logout form.
-- `includes/sidebar.php` -- Shared responsive offcanvas navigation and existing close button.
-- `includes/auth_check.php` -- Authenticated route guard.
-- `assets/css/style.css` -- Existing design tokens and shell styles.
-- `config/db.php` and `database/schema.sql` -- PDO configuration and existing employees, departments, and attendance tables.
-- User screenshots -- Desktop and 320px-wide mobile screenshots showing insufficient dashboard content, low-contrast sidebar links, a cramped mobile header, and the requested X close affordance.
-- `README.md` -- Current documented dashboard status is a placeholder and will need a directly related update.
+- `AGENTS.md` -- Requires summary metrics (total employees, total departments, present/absent/late) **plus recent activity**.
+- `database/schema.sql` -- Inspected `employees` (`first_name`, `last_name`, `department_id` nullable), `departments` (`name`), and `attendance` (`employee_id`, `date`, `status` enum `'present','absent','late'`, `check_in_time`, `created_at`).
+- `config/db.php` -- Shared PDO connection.
+- `includes/auth_check.php`, `config/session.php` -- Session guard, `app_current_user()`, `app_take_flash()`, `app_escape()`, and CSRF helpers.
+- `includes/header.php`, `includes/sidebar.php`, `includes/footer.php` -- Existing responsive app shell with Font Awesome 6.7.2 icons and offcanvas close affordance (already implemented; do not alter).
+- `dashboard.php` -- Already implements auth guard, flash alert, 5 live metric cards with Font Awesome icons, and `Today's snapshot` note; currently missing the recent attendance/activity table.
+- `assets/css/style.css` -- Existing design tokens, `.metric-grid`, `.metric-card`, and shell styles.
+- `ui-registry.md` -- Existing `HRMS Admin Shell and Login` and `Dashboard Metric Cards` patterns.
+- `README.md` -- Current dashboard status and project layout tree.
 
 ## Decisions & Assumptions
-- “Premium” means a high-contrast dark slate sidebar, light canvas, elevated white cards, and restrained indigo/teal accents consistent with `ui-registry.md`.
-- Dashboard cards will show live, database-derived values, not sample/demo numbers:
-  - Total employees.
-  - Total departments.
-  - Present today.
-  - Late today.
-  - Absent today.
-- Attendance counts use the server's current date (`CURDATE()`), matching the database date.
-- Keep the dashboard scoped to existing schema data. Do not invent recent activity, payroll summaries, or employee-management pages that are not implemented.
-- Font Awesome icons will load from a version-pinned public CDN, consistent with the existing Bootstrap CDN setup.
-- At mobile widths, preserve access to the menu and logout without wrapping/clipping the admin greeting; the X, backdrop, and Escape key close the Bootstrap offcanvas.
-- Continue using the existing shared header/sidebar/footer; do not build a parallel dashboard-only shell.
+- **Preserve Existing UI & Icons:** Do **not** alter the existing topbar, dark slate sidebar, Font Awesome icons, 5 summary metric cards, or `Today's snapshot` section in `dashboard.php`, `includes/header.php`, or `includes/sidebar.php`.
+- **Attendance Summary Cards:** Continue using `CURRENT_DATE` (`CURDATE()`) for today's `present`, `late`, and `absent` counts, and gracefully show `0` when no records exist.
+- **Recent Attendance Activity Table:** Add a lower card section below the existing metric grid/snapshot note showing the latest 8–10 attendance records ordered by `attendance.date DESC, attendance.created_at DESC, attendance.id DESC`.
+- **Nullable Department Handling:** Because `employees.department_id` allows `NULL` in `database/schema.sql`, join `departments` with `LEFT JOIN` and display a clear fallback (e.g., `Unassigned`) when no department is assigned.
+- **Status Pills:** Map `present`, `late`, and `absent` to semantic status badges (`Present`, `Late`, `Absent`) using accessible text + soft tinted backgrounds matching the existing card tones (green, amber, rose)—never relying on color alone.
+- **Empty & Error States:** When `attendance` has 0 rows, render a clean empty-state message inside the card instead of an empty table. If a database query fails, log a generic error (`error_log`) without exposing credentials or SQL details and show a safe alert.
 
 ## Files Likely to Change
-- `dashboard.php` -- Load and render live summary metrics and replace the placeholder with a polished dashboard hierarchy.
-- `includes/header.php` -- Improve compact mobile header layout and accessible icon labels while keeping POST+CSRF logout.
-- `includes/sidebar.php` -- Improve navigation icon markup, active state, and accessible offcanvas close affordance.
-- `assets/css/style.css` -- Add dashboard metric/card styles and refine desktop/mobile sidebar and header styling.
-- `README.md` -- Update the current dashboard status to describe live summary cards while retaining the distinction that other feature modules are not implemented.
-- `ui-registry.md` -- Record dashboard cards and refined app-shell visual patterns.
+- `dashboard.php` -- Add the PDO query for recent attendance records (latest 8–10 rows) and render the Recent Attendance Activity card/table below the existing summary section.
+- `assets/css/style.css` -- Add minimal, registry-consistent styles for the recent activity card, table header/rows, and semantic status pills (`.status-pill--present`, `.status-pill--late`, `.status-pill--absent`) without modifying existing metric-card or shell styles.
+- `ui-registry.md` -- Document the new table and status-pill patterns for reuse in upcoming modules (Employees, Departments, Attendance, Payroll).
+- `README.md` -- Update the `dashboard.php` line in the Project layout tree (currently says placeholder) and note recent attendance activity in the dashboard status row.
 
 ## Implementation Requirements
-- Keep the existing PHP auth guard at the top of the protected dashboard.
-- Query real counts from `employees`, `departments`, and today's `attendance` statuses using PDO. Prefer a small number of aggregate queries; no user-controlled SQL or data.
-- Render valid zero values for empty tables. Do not use fake fallback counts. If a database query fails, log a generic error without credentials/SQL details and show an explicit, safe dashboard error state rather than invented metrics or a blank success-shaped panel.
-- Use semantic headings and a responsive Bootstrap 5 grid: 1 column on small phones, 2 columns on tablet, and an appropriate multi-column layout on desktop. Cards must remain readable without horizontal scrolling at 320px.
-- Give each metric card a Font Awesome icon with an accessible text label; icons are decorative (`aria-hidden="true"`). Do not rely on color alone to convey status.
-- Improve visual hierarchy with a concise greeting/title area, metric values, clear labels, light borders, consistent spacing/radius/shadows, and restrained accent colors aligned with `ui-registry.md`.
-- Make sidebar items high contrast against the dark background and keep a distinct keyboard-visible focus style and active-page indicator.
-- Keep the sidebar collapsed as an offcanvas below the existing `md` breakpoint and persistent at wider viewports.
-- Ensure the visible X button has an accessible name and `data-bs-dismiss="offcanvas"` and that the required Bootstrap 5 JavaScript bundle is present. Verify close by X, backdrop, and Escape.
-- At narrow widths, prevent the brand, menu button, greeting, and logout control from overlapping or wrapping awkwardly. Keep logout available and accessible; do not weaken its POST method or CSRF token.
-- Preserve `htmlspecialchars`/`app_escape` for dynamic values and the existing authentication/CSRF behavior.
-- Avoid unrelated work on login or other feature modules.
+- Keep `require_once __DIR__ . '/includes/auth_check.php';` at the top of `dashboard.php` and preserve `app_current_user()` and `app_take_flash()`.
+- Keep the existing 5 summary metric cards (`Total employees`, `Departments`, `Present today`, `Late today`, `Absent today`) and their Font Awesome icons (`fa-users`, `fa-building`, `fa-user-check`, `fa-clock`, `fa-user-xmark`) unchanged.
+- Query the latest 8–10 attendance records using PDO:
+  - `SELECT a.id, a.date, a.status, a.check_in_time, e.first_name, e.last_name, d.name AS department_name`
+  - `FROM attendance a`
+  - `INNER JOIN employees e ON e.id = a.employee_id`
+  - `LEFT JOIN departments d ON d.id = e.department_id`
+  - `ORDER BY a.date DESC, a.created_at DESC, a.id DESC`
+  - `LIMIT 10`
+- Use a prepared statement or integer-bound limit (if parameterized) with no user-controlled SQL.
+- Render the **Recent Attendance Activity** section in a white `.card` / custom panel matching `--color-card`, `--color-border`, and `--radius-md` (`8px`):
+  - Card header with section title (`Recent attendance`), brief subtitle, and a decorative Font Awesome icon (`aria-hidden="true"`).
+  - If `$recentAttendance` is empty, display a clean empty-state block explaining no attendance records have been recorded yet.
+  - Otherwise, render a `.table-responsive` table with columns: **Employee**, **Department**, **Date**, **Check-in** (optional/formatted or `—` if `NULL`), and **Status** (semantic pill).
+- Escape all dynamic database values (`first_name`, `last_name`, `department_name`, `date`, `status`, `check_in_time`) with `app_escape()`.
+- If `assets/css/style.css` is updated, keep CSS additive and bump the stylesheet query version in `dashboard.php` if needed for cache busting.
 
 ## UI Reference & Visual Direction
-- **Layout:** Existing top bar with compact brand/actions; dark vertical sidebar on desktop; spacious dashboard content with a page heading followed by metric cards.
-- **Palette:** Use existing `--color-canvas`, `--color-sidebar`, `--color-primary`, `--color-secondary`, `--color-card`, `--color-border`, `--color-text`, and `--color-text-light`.
-- **Cards:** White surface, subtle border/shadow, consistent 8px radius, clear large tabular metric, small uppercase/eyebrow label, and colored icon tile.
-- **Sidebar:** Deep slate background, high-contrast light text, subtle hover, and a clear active state with indigo accent.
-- **Typography/spacing:** Existing system font stack; strong page and metric hierarchy; comfortable Bootstrap spacing on both mobile and desktop.
-- **Responsive behavior:** Validate at 320px mobile, 390px mobile, tablet, and desktop sizes. No content should require horizontal scrolling.
-- **Accessibility:** Semantic landmarks, descriptive headings, accessible menu and close controls, visible keyboard focus, sufficient contrast, and decorative icons hidden from assistive technology.
-- **Bootstrap reference:** https://getbootstrap.com/docs/5.3/components/offcanvas/
+- **Existing Shell & Top Cards:** Unchanged—keep existing `.topbar`, `.app-sidebar`, `.dashboard-heading`, `.metric-grid`, and `.dashboard-note` intact.
+- **Recent Activity Card:** White surface (`--color-card`), `1px solid var(--color-border)`, `border-radius: var(--radius-md)` (`8px`), subtle shadow matching `.metric-card`.
+- **Table & Typography:** Clean uppercase/muted table headers (`--color-text-light`), comfortable row padding, tabular numerals for dates/times, and `table-responsive` wrapper so narrow mobile viewports (`320px`, `375px`) never overflow the page.
+- **Status Pills:**
+  - `present` -> soft green tint with dark green text + `Present` label
+  - `late` -> soft amber tint with dark amber text + `Late` label
+  - `absent` -> soft rose tint with dark rose text + `Absent` label
+- **Accessibility:** Proper `<th scope="col">` headers, `aria-labelledby` on the section, decorative icons marked `aria-hidden="true"`, and sufficient text contrast on all status pills.
 
 ## Security Requirements
-- Use the existing authentication guard; dashboard data remains administrator-only.
-- Use PDO for database access and avoid raw user-controlled SQL.
-- Keep logout as POST with the existing CSRF token.
-- Escape dynamic dashboard values and flash messages.
-- Do not expose SQL exceptions, credentials, or database connection strings to users or logs.
+- Enforce `includes/auth_check.php` at the top of `dashboard.php`.
+- Use PDO prepared statements / safe static SQL (no raw string interpolation of user input).
+- Escape all output with `app_escape()` (`htmlspecialchars(..., ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')`).
+- Keep existing POST + CSRF logout form in `includes/header.php` untouched.
+- Never expose `PDOException` messages, SQL queries, or DB credentials to the browser or error logs.
 
 ## Acceptance Criteria
-- [ ] Dashboard presents a clear modern hierarchy and database-backed employee, department, and attendance summary cards.
-- [ ] Empty tables show accurate zero values; no fake or stale metrics appear.
-- [ ] Sidebar labels and icons have strong contrast and a clear active/focus state.
-- [ ] The menu opens on mobile and the X, backdrop, and Escape close it.
-- [ ] Header controls remain usable and unclipped at 320px and 390px widths.
-- [ ] The dashboard displays correctly at mobile, tablet, and desktop widths without horizontal overflow.
-- [ ] Existing authentication, greeting, flash alert, and CSRF-protected logout behavior remain intact.
-- [ ] README accurately describes the dashboard as containing live summary cards while noting other modules remain planned.
-- [ ] `ui-registry.md` captures the final dashboard-card and app-shell patterns.
+- [ ] Existing dashboard UI, Font Awesome icons, 5 summary metric cards, sidebar, and mobile header remain visually unchanged.
+- [ ] Summary cards accurately reflect database counts (`0` when tables are empty).
+- [ ] Recent attendance card displays the latest 8–10 attendance records joined with employee name and department (`Unassigned` if department is `NULL`).
+- [ ] Empty `attendance` table renders a clean empty-state message without PHP warnings or broken table markup.
+- [ ] Status pills (`Present`, `Late`, `Absent`) are readable, accessible, and consistent with `ui-registry.md`.
+- [ ] Page renders cleanly at `320px`, `375px`, tablet, and desktop widths with no horizontal page overflow.
+- [ ] `ui-registry.md` and `README.md` are updated to reflect the completed dashboard overview.
 
 ## Checks to Run
-- Run PHP syntax checks on changed PHP files using XAMPP PHP.
-- Verify PDO metrics against the running MariaDB schema; include zero-data behavior.
-- Run authenticated browser checks at 320px, 390px, tablet, and desktop widths.
-- Verify offcanvas open/close via X, backdrop, and Escape; verify logout token remains present.
-- Check Apache/PHP logs for warnings and confirm no horizontal overflow or browser console errors.
+- Run `C:\xampp\php\php.exe -l dashboard.php` to verify PHP syntax.
+- Verify PDO queries against `hrms_db` (both with empty tables and with sample employee/department/attendance rows).
+- Check XAMPP Apache/PHP error logs for warnings, notices, or undefined variables.
+- Inspect rendered dashboard in browser at desktop (`>=1200px`) and mobile (`320px`/`375px`) widths.
 
 ## Manual Test Steps
-1. Sign in at `http://localhost/hrms/index.php` and open the dashboard.
-2. Compare employee/department/attendance card values with corresponding phpMyAdmin counts for today's date.
-3. Use a fresh/empty database and verify cards show zero rather than placeholder values.
-4. Resize to a 320px mobile viewport, open the navigation, and close it with the X, backdrop, and Escape.
-5. Test at tablet and desktop widths; confirm the sidebar remains visible and the active Dashboard item is distinguishable.
-6. Submit the logout form and verify it still returns to login and blocks dashboard access afterward.
+1. Sign in at `http://localhost/hrms/index.php` and open `http://localhost/hrms/dashboard.php`.
+2. Verify all 5 summary cards and their Font Awesome icons match the existing UI and phpMyAdmin counts.
+3. With an empty `attendance` table, confirm today's attendance cards show `0` and the Recent Attendance section shows its empty state.
+4. Insert sample department, employee, and attendance rows in phpMyAdmin (including an employee with `department_id = NULL` if testing edge cases) and refresh `dashboard.php` to confirm the recent attendance table displays employee name, department, date, and status pill accurately.
+5. Resize browser viewport between desktop (`>=1200px`) and mobile (`320px`/`375px`) and confirm the table scrolls cleanly inside `.table-responsive` without breaking page layout.

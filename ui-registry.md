@@ -39,3 +39,23 @@ Last updated: 2026-11-28
 
 **Pattern notes:**
 Metric values are actual database counts, shown in a clear hierarchy with a text label and a short description. Use the accent tint for decorative icon tiles rather than as the only status cue. Keep cards equal-height and responsive, with a single column on narrow phones, two columns on wider phones/tablets, and a compact multi-column row on desktop.
+
+### Data Table Card and Status Pills
+
+File: `assets/css/style.css`
+Last updated: 2026-11-29
+
+| Property         | Class / token                                               |
+| ---------------- | ----------------------------------------------------------- |
+| Background       | `--color-card` (`#FFFFFF`); table header uses `--color-canvas` (`#F8FAFC`) |
+| Border           | `--color-border` (`#E2E8F0`)                                |
+| Border radius    | `--radius-md` (`8px`) on card; `999px` on `.status-pill`   |
+| Text — primary   | `--color-text` (`#0F172A`)                                  |
+| Text — secondary | `--color-text-light` (`#64748B`)                            |
+| Spacing          | `1.15rem 1.25rem` card header; `0.75rem 1.25rem` / `0.85rem 1.25rem` table cells |
+| Hover state      | Bootstrap `.table-hover` row highlight                      |
+| Shadow           | Bootstrap `shadow-sm` on `.dashboard-activity.card`         |
+| Accent usage     | Semantic tinted `.status-pill--present` (green), `--late` (amber), `--absent` (rose) with high-contrast text |
+
+**Pattern notes:**
+Wrap data tables in `.table-responsive` so mobile viewports (`320px`, `375px`) scroll cleanly without page overflow. Use `.tabular-num` for dates, times, and numeric columns, and always include a clean `.dashboard-empty-state` when zero rows exist.
