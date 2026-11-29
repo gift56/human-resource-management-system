@@ -155,3 +155,11 @@ After each feature implementation, run and report on:
 - **Database Connection Check:** Confirm PDO connects cleanly to the target database.
 - **PHP & Apache Logs:** Check PHP error reporting (`error_reporting(E_ALL)`) and XAMPP Apache/PHP error logs for warnings, notices, or fatal errors.
 - **Functional & Security Check:** Verify form validation, prepared statements, escaping, and end-to-end browser behavior on `http://localhost/...`.
+
+---
+
+# 10. Git Rules
+
+- Commit only when the user asks.
+- **Never push.** The user pushes to the remote themselves.
+- **Do not add `Co-Authored-By` or any AI attribution lines** (e.g., "Generated with ...") to commit messages or PR descriptions.
